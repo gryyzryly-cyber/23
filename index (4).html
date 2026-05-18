@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בית הספר שלי - דף הבית</title>
+    <style>
+        :root {
+            --blue: #4A90E2;
+            --green: #50C878;
+            --yellow: #FFD700;
+            --red: #FF6B6B;
+            --bg: #F0F4F8;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        header {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            padding: 20px;
+            max-width: 800px;
+            width: 90%;
+        }
+
+        .card {
+            background: white;
+            border-radius: 30px;
+            padding: 40px 20px;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+            border: 8px solid transparent;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .card i {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 15px;
+        }
+
+        .card span {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* צבעים מיוחדים לכל כפתור */
+        .card.blue { border-color: var(--blue); }
+        .card.green { border-color: var(--green); }
+        .card.yellow { border-color: var(--yellow); }
+        .card.red { border-color: var(--red); }
+
+        .parent-lock {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: #ddd;
+            padding: 10px;
+            border-radius: 50%;
+            text-decoration: none;
+            font-size: 1.2rem;
+        }
+
+        /* התאמה לנייד */
+        @media (max-width: 600px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#" class="parent-lock" title="כניסת מבוגרים">🔒</a>
+
+    <header>
+        <h1>שלום, מה עושים היום?</h1>
+    </header>
+
+    <div class="grid-container">
+        <a href="today.html" class="card blue">
+            <i>📅</i>
+            <span>היום שלי</span>
+        </a>
+
+        <a href="tasks.html" class="card green">
+            <i>✅</i>
+            <span>המשימות שלי</span>
+        </a>
+
+        <a href="social.html" class="card yellow">
+            <i>🎈</i>
+            <span>מה קורה בביה"ס?</span>
+        </a>
+
+        <a href="help.html" class="card red">
+            <i>❤️</i>
+            <span>אני צריך עזרה</span>
+        </a>
+    </div>
+
+    <script>
+        // אפשר להוסיף כאן סאונד או אנימציה בלחיצה
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                const title = card.querySelector('span').innerText;
+                console.log("הילד בחר ב: " + title);
+                // כאן תבוא הפונקציה שתעביר לעמוד המתאים
+            });
+        });
+    </script>
+</body>
+</html>

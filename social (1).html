@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>מה קורה בביה"ס?</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #FFF9C4; /* צהוב בהיר ושמח */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        h1 { color: #F57F17; font-size: 2.5rem; }
+
+        .section {
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 { color: #AFB42B; border-bottom: 3px solid #DCE775; display: inline-block; }
+
+        /* קלפי הצבעה */
+        .poll-options { display: flex; flex-direction: column; gap: 10px; margin-top: 15px; }
+        .poll-btn {
+            background: #f0f0f0;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: right;
+        }
+        .poll-btn:hover { background: #E1F5FE; border-color: #03A9F4; }
+        .poll-btn.voted { background: #C8E6C9; border-color: #4CAF50; }
+
+        /* אזור סרטונים */
+        .video-placeholder {
+            width: 100%;
+            height: 200px;
+            background: #eee;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        /* לוח תורנויות */
+        .job-list { list-style: none; padding: 0; }
+        .job-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .sign-up-btn {
+            background: #FF7043;
+            color: white;
+            border: none;
+            padding: 5px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            background: #F57F17;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🎈 מה קורה בבית הספר?</h1>
+
+    <div class="section">
+        <h2>🗳️ מצביעים לשיר השבוע</h2>
+        <p>איזה שיר יצלצל בהפסקה הגדולה ביום שישי?</p>
+        <div class="poll-options">
+            <button class="poll-btn" onclick="vote(this)">🎵 שיר הקיץ החדש</button>
+            <button class="poll-btn" onclick="vote(this)">🎸 מוזיקה מהסרטים</button>
+            <button class="poll-btn" onclick="vote(this)">🕺 שיר של להקה אהובה</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>📺 הטלוויזיה שלנו</h2>
+        <div class="video-placeholder">
+            <span>🎥 כאן יופיע הסרטון של שכבת ד' על הניסוי במדעים</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>🤝 מי רוצה לעזור?</h2>
+        <div class="job-list">
+            <div class="job-item">
+                <span>🎤 קריינות ברדיו ביה"ס</span>
+                <button class="sign-up-btn" onclick="this.innerText='רשום!'; this.style.background='#4CAF50'">אני רוצה!</button>
+            </div>
+            <div class="job-item">
+                <span>🌻 השקיית הגינה הלימודית</span>
+                <button class="sign-up-btn" onclick="this.innerText='רשום!'; this.style.background='#4CAF50'">אני רוצה!</button>
+            </div>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-btn">🏠 חזרה לדף הבית</a>
+
+    <script>
+        function vote(btn) {
+            // מסיר סימון קודם
+            document.querySelectorAll('.poll-btn').forEach(b => b.classList.remove('voted'));
+            // מוסיף סימון חדש
+            btn.classList.add('voted');
+            alert("תודה שהצבעת! הקול שלך נשמר במערכת.");
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>המשימות שלי</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background-color: #E8F5E9; /* ירוק בהיר ונעים */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        h1 { color: #2E7D32; font-size: 2.5rem; }
+
+        .tasks-container {
+            width: 100%;
+            max-width: 500px;
+            background: white;
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            background: #f9f9f9;
+            margin-bottom: 15px;
+            padding: 15px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid #eee;
+        }
+
+        .task-item:hover { transform: scale(1.02); }
+
+        .checkbox {
+            width: 30px;
+            height: 30px;
+            border: 3px solid #ddd;
+            border-radius: 50%;
+            margin-left: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            background: white;
+        }
+
+        .task-text { font-size: 1.4rem; color: #444; flex-grow: 1; }
+
+        /* סגנון למשימה שבוצעה */
+        .completed {
+            background: #DFF2E1;
+            border-color: #4CAF50;
+        }
+
+        .completed .checkbox {
+            background: #4CAF50;
+            border-color: #4CAF50;
+            color: white;
+        }
+
+        .completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            text-decoration: none;
+            background: #2E7D32;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>✅ המשימות שלי</h1>
+
+    <div class="tasks-container">
+        <div class="task-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <span class="task-text">לסיים עמוד 12 בחשבון</span>
+        </div>
+
+        <div class="task-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <span class="task-text">להכין תיק למחר</span>
+        </div>
+
+        <div class="task-item" onclick="toggleTask(this)">
+            <div class="checkbox"></div>
+            <span class="task-text">לקרוא 10 דקות בספר</span>
+        </div>
+    </div>
+
+    <a href="index.html" class="back-btn">🏠 חזרה לבית</a>
+
+    <script>
+        function toggleTask(element) {
+            element.classList.toggle('completed');
+            if(element.classList.contains('completed')) {
+                const check = element.querySelector('.checkbox');
+                check.innerText = '⭐'; // מוסיף כוכב כשמסיים
+                confettiEffect(); // אפקט חגיגי קטן
+            } else {
+                element.querySelector('.checkbox').innerText = '';
+            }
+        }
+
+        function confettiEffect() {
+            console.log("כל הכבוד! נצנצים באוויר!");
+            // כאן אפשר להוסיף סאונד של מחיאת כפיים
+        }
+    </script>
+</body>
+</html>
